@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Attrition Prediction</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: url("/static/ea.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 450px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #4facfe;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00c6ff;
+        }
+
+        .result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+  }
+
+     .stay {
+    background-color: #d4edda;
+    color: #155724;
+    border: 2px solid #28a745;
+  }
+
+     .leave {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 2px solid #dc3545;
+  }
+
+    .error {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 2px solid #ffc107;
+  }    
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Employee Attrition Prediction</h2>
+
+    <form action="/predict" method="post">
+
+        <label>Age</label>
+        <input type="number" name="age" value="{{ age or '' }}" required>
+
+        <label>Monthly Income</label>
+        <input type="number" name="income" value="{{ income or '' }}" required>
+
+        <label>Job Satisfaction (1-4)</label>
+        <input type="number" name="satisfaction" value="{{ satisfaction or '' }}" required>
+
+        <label>Years at Company</label>
+        <input type="number" name="years"  value="{{ years or '' }}" required>
+
+        <label>OverTime</label>
+        <select name="overtime"  required>
+            <option value="">Select</option>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+        <label>Job Role</label>
+
+        <select name="jobrole" required>
+
+    <option value="">Select Job Role</option>
+
+    <option value="0" {% if jobrole|string=="0" %}selected{% endif %}>Healthcare Representative</option>
+
+    <option value="1" {% if jobrole|string=="1" %}selected{% endif %}>Human Resources</option>
+
+    <option value="2" {% if jobrole|string=="2" %}selected{% endif %}>Laboratory Technician</option>
+
+    <option value="3" {% if jobrole|string=="3" %}selected{% endif %}>Manager</option>
+
+    <option value="4" {% if jobrole|string=="4" %}selected{% endif %}>Manufacturing Director</option>
+
+    <option value="5" {% if jobrole|string=="5" %}selected{% endif %}>Research Director</option>
+
+    <option value="6" {% if jobrole|string=="6" %}selected{% endif %}>Research Scientist</option>
+
+    <option value="7" {% if jobrole|string=="7" %}selected{% endif %}>Sales Executive</option>
+
+    <option value="8" {% if jobrole|string=="8" %}selected{% endif %}>Sales Representative</option>
+
+</select>
+
+        <button type="submit">Predict Attrition</button>
+
+    </form>
+
+    {% if prediction_text %}
+
+<div class="result
+    {% if 'stay' in prediction_text.lower() %}
+        stay
+    {% elif 'leave' in prediction_text.lower() %}
+        leave
+    {% else %}
+        error
+    {% endif %}">
+    {{ prediction_text }}
+</div>
+
+{% endif %}
+</div>
+
+</body>
+</html>
